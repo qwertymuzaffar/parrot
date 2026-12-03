@@ -220,8 +220,6 @@ header {
     background: none;
     letter-spacing: inherit;
     text-align: inherit;
-    // a word acts as a link (it opens its card): the hand, where the buttons keep the arrow
-    cursor: pointer;
     transition: background 0.1s;
     &:focus-visible {
       outline: 2px solid var(--muted);
