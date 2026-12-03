@@ -135,8 +135,16 @@ select {
   color: inherit;
 }
 
-// the arrow over a button, as on the desktop: the hand is for links, and for the practised words, which act as links
-button {
+// the hand over whatever can be clicked: buttons, menus, boxes and the labels around them; the arrow over one that
+// can't be now (a state that is on its way, a text opening, keeps its own `progress`)
+button,
+select,
+input:is([type='checkbox'], [type='radio']),
+label:has(> input:is([type='checkbox'], [type='radio'])) {
+  cursor: pointer;
+}
+:is(button, select, input):is(:disabled, [aria-disabled='true']),
+label:has(> input:disabled) {
   cursor: default;
 }
 

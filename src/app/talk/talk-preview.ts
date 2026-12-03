@@ -254,7 +254,6 @@ import { stopNote } from './talk-card';
       font: inherit;
       padding: 0 3px;
       border-radius: 6px;
-      cursor: pointer;
     }
     .w:hover {
       background: var(--surface-2);

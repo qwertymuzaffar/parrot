@@ -345,11 +345,16 @@
   flex-direction: column;
   gap: 3px;
   padding: 6px 12px 7px;
+  // a click anywhere on the row opens the text: the hand, but not while the row asks something (a rename, a delete)
+  cursor: pointer;
   &:not(:last-child) {
     border-bottom: 1px solid var(--line);
   }
   &:hover {
     background: color-mix(in srgb, var(--ink) 3%, transparent);
+  }
+  &:has(.acts.asking) {
+    cursor: default;
   }
   // a text taking a moment to open (its scores are read): the row says so, after the moment every open takes
   &.opening {
@@ -389,8 +394,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  // the title as a button, looking like the heading it sits in
+  // the title as a button, looking like the heading it sits in, under the row's cursor
   .open {
+    cursor: inherit;
     display: block;
     width: 100%;
     margin: 0;
