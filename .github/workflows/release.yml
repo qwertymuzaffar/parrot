@@ -55,13 +55,18 @@ jobs:
 
       - run: npm ci
 
+      # Microsoft's GitHub repository has answered 404 since November 2026: the library comes from its NuGet
+      # package, the very file 0.7.0 shipped (same SHA-256), named as in the release archive it used to come from
       - name: ONNX Runtime for Intel Macs
         if: contains(matrix.args, 'x86_64-apple-darwin')
         run: |
-          curl -sSL -o ort.tgz https://github.com/microsoft/onnxruntime/releases/download/v1.23.2/onnxruntime-osx-x86_64-1.23.2.tgz
-          echo "d10359e16347b57d9959f7e80a225a5b4a66ed7d7e007274a15cae86836485a6  ort.tgz" | shasum -a 256 -c -
-          tar xzf ort.tgz && rm ort.tgz
-          mv onnxruntime-osx-x86_64-1.23.2 .ort-intel
+          curl -fsSL --proto '=https' -o ort.nupkg https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.23.2/microsoft.ml.onnxruntime.1.23.2.nupkg
+          mkdir -p .ort-intel/lib
+          unzip -p ort.nupkg runtimes/osx-x64/native/libonnxruntime.dylib > .ort-intel/lib/libonnxruntime.1.23.2.dylib
+          rm ort.nupkg
+          echo "8c9c78de65ea3786f987c0d980e9c1b13a3a5fbc6b3e2965ba05b450e6e4c054  .ort-intel/lib/libonnxruntime.1.23.2.dylib" | shasum -a 256 -c -
+          chmod 755 .ort-intel/lib/libonnxruntime.1.23.2.dylib
+          ln -s libonnxruntime.1.23.2.dylib .ort-intel/lib/libonnxruntime.dylib
           echo "ORT_LIB_LOCATION=$PWD/.ort-intel/lib" >> $GITHUB_ENV
           echo "ORT_PREFER_DYNAMIC_LINK=1" >> $GITHUB_ENV
           echo "MACOSX_DEPLOYMENT_TARGET=13.4" >> $GITHUB_ENV

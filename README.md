@@ -111,12 +111,16 @@ On macOS the `tauri dev` build can be refused the microphone without a prompt (i
 ### Intel Macs
 
 ONNX Runtime publishes no Intel Mac build after 1.23, so Parrot asks only for the 1.23 API and the Intel build links
-Microsoft's [ONNX Runtime 1.23.2](https://github.com/microsoft/onnxruntime/releases/tag/v1.23.2), shipped inside the
-app. To build it on a Mac (an Apple chip Mac runs the result through Rosetta):
+Microsoft's ONNX Runtime 1.23.2, shipped inside the app. Microsoft's GitHub repository has answered 404 since November
+2026, so the library comes from its [NuGet package](https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.23.2).
+To build it on a Mac (an Apple chip Mac runs the result through Rosetta):
 
 ```bash
-curl -sSL https://github.com/microsoft/onnxruntime/releases/download/v1.23.2/onnxruntime-osx-x86_64-1.23.2.tgz | tar xz
-mv onnxruntime-osx-x86_64-1.23.2 .ort-intel
+curl -fsSL -o ort.nupkg https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.23.2/microsoft.ml.onnxruntime.1.23.2.nupkg
+mkdir -p .ort-intel/lib
+unzip -p ort.nupkg runtimes/osx-x64/native/libonnxruntime.dylib > .ort-intel/lib/libonnxruntime.1.23.2.dylib && rm ort.nupkg
+shasum -a 256 .ort-intel/lib/libonnxruntime.1.23.2.dylib   # 8c9c78de65ea3786f987c0d980e9c1b13a3a5fbc6b3e2965ba05b450e6e4c054
+ln -s libonnxruntime.1.23.2.dylib .ort-intel/lib/libonnxruntime.dylib
 rustup target add x86_64-apple-darwin
 ORT_LIB_LOCATION=$PWD/.ort-intel/lib ORT_PREFER_DYNAMIC_LINK=1 MACOSX_DEPLOYMENT_TARGET=13.4 \
   npx tauri build --target x86_64-apple-darwin --config src-tauri/tauri.intel.conf.json
