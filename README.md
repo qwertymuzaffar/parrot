@@ -150,7 +150,7 @@ page.
 ## Licence
 
 MIT. The models keep their own licences (above). The app builds in [whisper.cpp](https://github.com/ggml-org/whisper.cpp)
-(MIT), [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT), the [ort](https://github.com/pykeio/ort) crate
+(MIT), [ONNX Runtime](https://onnxruntime.ai/) (MIT), the [ort](https://github.com/pykeio/ort) crate
 (MIT), CMUdict (BSD-style), [misaki](https://github.com/hexgrad/misaki)'s lexicon and rules (Apache 2.0) and the
 Naval Research Laboratory's letter-to-sound rules (public domain); their notices are in
 [`THIRD-PARTY-NOTICES`](THIRD-PARTY-NOTICES), which ships with every installer. The app and the website use the
