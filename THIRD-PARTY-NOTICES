@@ -77,9 +77,10 @@ ONNX Runtime
 ===============================================================================
 
 Built into the app (on Intel Macs, shipped inside it as libonnxruntime.dylib), to run the
-sound-scoring model. https://github.com/microsoft/onnxruntime
-ONNX Runtime includes further third-party components, listed in its ThirdPartyNotices.txt:
-https://github.com/microsoft/onnxruntime/blob/v1.23.2/ThirdPartyNotices.txt
+sound-scoring model. https://onnxruntime.ai/
+ONNX Runtime includes further third-party components, listed in its ThirdPartyNotices.txt,
+at the root of Microsoft's NuGet package of ONNX Runtime 1.23.2:
+https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.23.2
 
 MIT License
 
